@@ -1,0 +1,781 @@
+{
+ "test_metrics": {
+  "Logistic Regression": {
+   "ROC_AUC": 0.7144,
+   "Gini": 0.4288,
+   "KS": 0.3181,
+   "PR_AUC": 0.3766,
+   "Brier": 0.1426,
+   "LogLoss": 0.4489
+  },
+  "Random Forest": {
+   "ROC_AUC": 0.7171,
+   "Gini": 0.4342,
+   "KS": 0.3177,
+   "PR_AUC": 0.3825,
+   "Brier": 0.1421,
+   "LogLoss": 0.4468
+  },
+  "XGBoost": {
+   "ROC_AUC": 0.7273,
+   "Gini": 0.4546,
+   "KS": 0.334,
+   "PR_AUC": 0.4007,
+   "Brier": 0.14,
+   "LogLoss": 0.4411
+  },
+  "LightGBM": {
+   "ROC_AUC": 0.7279,
+   "Gini": 0.4557,
+   "KS": 0.3367,
+   "PR_AUC": 0.4009,
+   "Brier": 0.14,
+   "LogLoss": 0.4408
+  },
+  "XGBoost (no grade/rate)": {
+   "ROC_AUC": 0.7036,
+   "Gini": 0.4073,
+   "KS": 0.2956,
+   "PR_AUC": 0.3758,
+   "Brier": 0.1434,
+   "LogLoss": 0.4516
+  },
+  "Logistic Reg. (no grade/rate)": {
+   "ROC_AUC": 0.6903,
+   "Gini": 0.3807,
+   "KS": 0.2736,
+   "PR_AUC": 0.3558,
+   "Brier": 0.1454,
+   "LogLoss": 0.4579
+  }
+ },
+ "ci": {
+  "Logistic Regression": [
+   0.7113459368395241,
+   0.7192873648839969
+  ],
+  "Random Forest": [
+   0.7140704687045497,
+   0.721758370255618
+  ],
+  "XGBoost": [
+   0.7241203670201982,
+   0.7310956845522693
+  ],
+  "LightGBM": [
+   0.7248095863674496,
+   0.7317996994402456
+  ],
+  "XGBoost (no grade/rate)": [
+   0.7002171915126332,
+   0.7079746033464259
+  ],
+  "Logistic Reg. (no grade/rate)": [
+   0.6864696467633029,
+   0.6948157779726092
+  ]
+ },
+ "policy": {
+  "Approve everyone": {
+   "approval rate %": 100.0,
+   "profit per 1,000 applications ($)": 89776.98,
+   "default rate of approved %": 19.61,
+   "defaults avoided %": 0.0,
+   "good loans rejected %": 0.0
+  },
+  "Rule: sub-grade <= 12 (best cut-off)": {
+   "approval rate %": 62.51,
+   "profit per 1,000 applications ($)": 189104.49,
+   "default rate of approved %": 12.92,
+   "defaults avoided %": 58.82,
+   "good loans rejected %": 32.28
+  },
+  "XGBoost, PD < 0.28 (profit-optimal)": {
+   "approval rate %": 77.03,
+   "profit per 1,000 applications ($)": 352787.17,
+   "default rate of approved %": 13.64,
+   "defaults avoided %": 46.41,
+   "good loans rejected %": 17.25
+  }
+ },
+ "op": [
+  {
+   "target recall (val)": 0.3,
+   "PD cut-off": 0.3529999852180481,
+   "defaults caught (test recall)": 31.3,
+   "precision": 46.1,
+   "good customers rejected %": 8.9,
+   "applications rejected %": 13.3,
+   "default rate of approved %": 15.5
+  },
+  {
+   "target recall (val)": 0.5,
+   "PD cut-off": 0.2630000114440918,
+   "defaults caught (test recall)": 50.3,
+   "precision": 38.1,
+   "good customers rejected %": 19.9,
+   "applications rejected %": 25.9,
+   "default rate of approved %": 13.2
+  },
+  {
+   "target recall (val)": 0.6,
+   "PD cut-off": 0.22100000083446503,
+   "defaults caught (test recall)": 60.5,
+   "precision": 34.7,
+   "good customers rejected %": 27.8,
+   "applications rejected %": 34.3,
+   "default rate of approved %": 11.8
+  },
+  {
+   "target recall (val)": 0.7,
+   "PD cut-off": 0.18199999630451202,
+   "defaults caught (test recall)": 70.7,
+   "precision": 31.5,
+   "good customers rejected %": 37.5,
+   "applications rejected %": 44.0,
+   "default rate of approved %": 10.3
+  },
+  {
+   "target recall (val)": 0.8,
+   "PD cut-off": 0.1459999978542328,
+   "defaults caught (test recall)": 80.0,
+   "precision": 28.4,
+   "good customers rejected %": 49.3,
+   "applications rejected %": 55.3,
+   "default rate of approved %": 8.8
+  }
+ ],
+ "sens": [
+  {
+   "LGD": 0.4,
+   "margin": 0.6,
+   "optimal PD cut-off": 0.48,
+   "approval rate %": 95.9,
+   "profit/1,000 apps: approve-all ($)": 683513,
+   "profit/1,000 apps: model ($)": 727562
+  },
+  {
+   "LGD": 0.6,
+   "margin": 0.6,
+   "optimal PD cut-off": 0.28,
+   "approval rate %": 77.0,
+   "profit/1,000 apps: approve-all ($)": 89777,
+   "profit/1,000 apps: model ($)": 352787
+  },
+  {
+   "LGD": 0.8,
+   "margin": 0.6,
+   "optimal PD cut-off": 0.14,
+   "approval rate %": 42.7,
+   "profit/1,000 apps: approve-all ($)": -503959,
+   "profit/1,000 apps: model ($)": 150366
+  },
+  {
+   "LGD": 0.6,
+   "margin": 0.4,
+   "optimal PD cut-off": 0.11,
+   "approval rate %": 31.0,
+   "profit/1,000 apps: approve-all ($)": -533885,
+   "profit/1,000 apps: model ($)": 61109
+  },
+  {
+   "LGD": 0.6,
+   "margin": 0.8,
+   "optimal PD cut-off": 0.38,
+   "approval rate %": 89.2,
+   "profit/1,000 apps: approve-all ($)": 713438,
+   "profit/1,000 apps: model ($)": 830920
+  }
+ ],
+ "oot": {
+  "Logistic Regression": {
+   "OOT AUC (2015-16)": 0.7107,
+   "random-split AUC": 0.7144,
+   "mean predicted PD %": 21.9974,
+   "actual default rate %": 22.1991
+  },
+  "XGBoost": {
+   "OOT AUC (2015-16)": 0.7205,
+   "random-split AUC": 0.7273,
+   "mean predicted PD %": 23.2919,
+   "actual default rate %": 22.1991
+  },
+  "XGBoost (no grade/rate)": {
+   "OOT AUC (2015-16)": 0.6979,
+   "random-split AUC": 0.7036,
+   "mean predicted PD %": 21.5358,
+   "actual default rate %": 22.1991
+  }
+ },
+ "within_grade": {
+  "A": {
+   "n": 12973,
+   "default_rate_%": 6.336,
+   "AUC XGB (full)": 0.681,
+   "AUC XGB (no grade/rate)": 0.661
+  },
+  "B": {
+   "n": 23117,
+   "default_rate_%": 12.791,
+   "AUC XGB (full)": 0.624,
+   "AUC XGB (no grade/rate)": 0.615
+  },
+  "C": {
+   "n": 21219,
+   "default_rate_%": 21.009,
+   "AUC XGB (full)": 0.646,
+   "AUC XGB (no grade/rate)": 0.628
+  },
+  "D": {
+   "n": 12642,
+   "default_rate_%": 28.809,
+   "AUC XGB (full)": 0.658,
+   "AUC XGB (no grade/rate)": 0.637
+  },
+  "E": {
+   "n": 6233,
+   "default_rate_%": 37.542,
+   "AUC XGB (full)": 0.66,
+   "AUC XGB (no grade/rate)": 0.637
+  },
+  "F": {
+   "n": 2384,
+   "default_rate_%": 43.624,
+   "AUC XGB (full)": 0.65,
+   "AUC XGB (no grade/rate)": 0.626
+  },
+  "G": {
+   "n": 638,
+   "default_rate_%": 43.26,
+   "AUC XGB (full)": 0.634,
+   "AUC XGB (no grade/rate)": 0.628
+  }
+ },
+ "deciles": [
+  {
+   "decile": 10,
+   "avg_PD": 0.47999998927116394,
+   "observed_default_rate": 0.487,
+   "loans": 7921,
+   "defaults": 3861,
+   "lift": 2.485,
+   "cum_defaults_captured_%": 24.854
+  },
+  {
+   "decile": 9,
+   "avg_PD": 0.3400000035762787,
+   "observed_default_rate": 0.341,
+   "loans": 7920,
+   "defaults": 2700,
+   "lift": 1.738,
+   "cum_defaults_captured_%": 42.234
+  },
+  {
+   "decile": 8,
+   "avg_PD": 0.26899999380111694,
+   "observed_default_rate": 0.264,
+   "loans": 7921,
+   "defaults": 2089,
+   "lift": 1.345,
+   "cum_defaults_captured_%": 55.681
+  },
+  {
+   "decile": 7,
+   "avg_PD": 0.21799999475479126,
+   "observed_default_rate": 0.216,
+   "loans": 7920,
+   "defaults": 1709,
+   "lift": 1.1,
+   "cum_defaults_captured_%": 66.682
+  },
+  {
+   "decile": 6,
+   "avg_PD": 0.17900000512599945,
+   "observed_default_rate": 0.179,
+   "loans": 7921,
+   "defaults": 1416,
+   "lift": 0.911,
+   "cum_defaults_captured_%": 75.797
+  },
+  {
+   "decile": 5,
+   "avg_PD": 0.1469999998807907,
+   "observed_default_rate": 0.145,
+   "loans": 7920,
+   "defaults": 1151,
+   "lift": 0.741,
+   "cum_defaults_captured_%": 83.206
+  },
+  {
+   "decile": 4,
+   "avg_PD": 0.11999999731779099,
+   "observed_default_rate": 0.118,
+   "loans": 7921,
+   "defaults": 937,
+   "lift": 0.603,
+   "cum_defaults_captured_%": 89.237
+  },
+  {
+   "decile": 3,
+   "avg_PD": 0.0949999988079071,
+   "observed_default_rate": 0.098,
+   "loans": 7920,
+   "defaults": 773,
+   "lift": 0.498,
+   "cum_defaults_captured_%": 94.213
+  },
+  {
+   "decile": 2,
+   "avg_PD": 0.07100000232458115,
+   "observed_default_rate": 0.073,
+   "loans": 7921,
+   "defaults": 576,
+   "lift": 0.371,
+   "cum_defaults_captured_%": 97.921
+  },
+  {
+   "decile": 1,
+   "avg_PD": 0.03799999877810478,
+   "observed_default_rate": 0.041,
+   "loans": 7921,
+   "defaults": 323,
+   "lift": 0.208,
+   "cum_defaults_captured_%": 100.0
+  }
+ ],
+ "t_star": 0.28,
+ "k_star": 12,
+ "xgb_params": {
+  "max_depth": 3.0,
+  "min_child_weight": 7.548180894918752,
+  "subsample": 0.648302588189325,
+  "colsample_bytree": 0.9892133028073867,
+  "reg_lambda": 3.2082735650013103,
+  "gamma": 3.2457436281037273
+ },
+ "rf_params": {
+  "max_depth": 12.0,
+  "min_samples_leaf": 20.0,
+  "max_features": "sqrt"
+ },
+ "xgb_iter": 751,
+ "lr_C": 0.1,
+ "shap_top": {
+  "sub_grade_num": 0.5943999886512756,
+  "int_rate": 0.18799999356269836,
+  "term_months": 0.14569999277591705,
+  "revol_util": 0.14169999957084656,
+  "dti": 0.1265999972820282,
+  "loan_to_income": 0.12219999730587006,
+  "log_annual_inc": 0.10530000180006027,
+  "open_acc_ratio": 0.07639999687671661,
+  "open_acc": 0.07159999758005142,
+  "home_ownership_RENT": 0.07010000199079514,
+  "revol_bal_to_income": 0.06939999759197235,
+  "mort_acc": 0.0681999996304512
+ },
+ "iv": [
+  {
+   "feature": "sub_grade_num",
+   "IV": 0.462,
+   "strength": "strong"
+  },
+  {
+   "feature": "int_rate",
+   "IV": 0.415,
+   "strength": "strong"
+  },
+  {
+   "feature": "term_months",
+   "IV": 0.171,
+   "strength": "medium"
+  },
+  {
+   "feature": "loan_to_income",
+   "IV": 0.141,
+   "strength": "medium"
+  },
+  {
+   "feature": "payment_to_income",
+   "IV": 0.112,
+   "strength": "medium"
+  },
+  {
+   "feature": "dti",
+   "IV": 0.106,
+   "strength": "medium"
+  },
+  {
+   "feature": "verification_status",
+   "IV": 0.05,
+   "strength": "weak"
+  },
+  {
+   "feature": "mort_acc",
+   "IV": 0.048,
+   "strength": "weak"
+  },
+  {
+   "feature": "log_annual_inc",
+   "IV": 0.048,
+   "strength": "weak"
+  },
+  {
+   "feature": "revol_util",
+   "IV": 0.046,
+   "strength": "weak"
+  },
+  {
+   "feature": "home_ownership",
+   "IV": 0.03,
+   "strength": "weak"
+  },
+  {
+   "feature": "loan_amnt",
+   "IV": 0.028,
+   "strength": "weak"
+  },
+  {
+   "feature": "open_acc_ratio",
+   "IV": 0.024,
+   "strength": "weak"
+  },
+  {
+   "feature": "purpose",
+   "IV": 0.023,
+   "strength": "weak"
+  }
+ ],
+ "orr": {
+  "sub_grade_num": {
+   "odds_ratio": 2.276,
+   "ci_low": 2.177,
+   "ci_high": 2.379,
+   "z": 36.39
+  },
+  "dti": {
+   "odds_ratio": 1.186,
+   "ci_low": 1.173,
+   "ci_high": 1.2,
+   "z": 29.137
+  },
+  "revol_util": {
+   "odds_ratio": 1.155,
+   "ci_low": 1.14,
+   "ci_high": 1.17,
+   "z": 21.908
+  },
+  "home_ownership_RENT": {
+   "odds_ratio": 1.273,
+   "ci_low": 1.243,
+   "ci_high": 1.305,
+   "z": 19.479
+  },
+  "mort_acc_missing": {
+   "odds_ratio": 0.683,
+   "ci_low": 0.654,
+   "ci_high": 0.712,
+   "z": -17.594
+  },
+  "int_rate": {
+   "odds_ratio": 0.674,
+   "ci_low": 0.644,
+   "ci_high": 0.706,
+   "z": -16.849
+  },
+  "term_months": {
+   "odds_ratio": 1.2,
+   "ci_low": 1.167,
+   "ci_high": 1.233,
+   "z": 13.135
+  },
+  "log_revol_bal": {
+   "odds_ratio": 0.914,
+   "ci_low": 0.9,
+   "ci_high": 0.929,
+   "z": -11.032
+  },
+  "verification_status_Source_Verified": {
+   "odds_ratio": 1.148,
+   "ci_low": 1.118,
+   "ci_high": 1.179,
+   "z": 10.296
+  },
+  "purpose_small_business": {
+   "odds_ratio": 1.766,
+   "ci_low": 1.555,
+   "ci_high": 2.004,
+   "z": 8.789
+  },
+  "mort_acc": {
+   "odds_ratio": 0.948,
+   "ci_low": 0.935,
+   "ci_high": 0.96,
+   "z": -8.095
+  },
+  "pub_rec": {
+   "odds_ratio": 1.056,
+   "ci_low": 1.042,
+   "ci_high": 1.071,
+   "z": 7.879
+  },
+  "emp_title_missing": {
+   "odds_ratio": 1.352,
+   "ci_low": 1.238,
+   "ci_high": 1.477,
+   "z": 6.687
+  },
+  "open_acc_ratio": {
+   "odds_ratio": 1.071,
+   "ci_low": 1.049,
+   "ci_high": 1.093,
+   "z": 6.567
+  }
+ },
+ "vif": [
+  {
+   "feature": "loan_amnt",
+   "VIF": 72.1
+  },
+  {
+   "feature": "installment",
+   "VIF": 62.5
+  },
+  {
+   "feature": "int_rate",
+   "VIF": 26.1
+  },
+  {
+   "feature": "sub_grade_num",
+   "VIF": 26.0
+  },
+  {
+   "feature": "term_months",
+   "VIF": 7.9
+  },
+  {
+   "feature": "total_acc",
+   "VIF": 2.4
+  },
+  {
+   "feature": "open_acc",
+   "VIF": 2.3
+  },
+  {
+   "feature": "log_revol_bal",
+   "VIF": 1.9
+  },
+  {
+   "feature": "log_annual_inc",
+   "VIF": 1.8
+  },
+  {
+   "feature": "revol_util",
+   "VIF": 1.7
+  },
+  {
+   "feature": "dti",
+   "VIF": 1.4
+  },
+  {
+   "feature": "mort_acc",
+   "VIF": 1.4
+  },
+  {
+   "feature": "credit_hist_years",
+   "VIF": 1.2
+  },
+  {
+   "feature": "pub_rec",
+   "VIF": 1.1
+  }
+ ],
+ "zip_auc": 0.9101452036611786,
+ "rf_search": [
+  {
+   "min_samples_leaf": 20,
+   "max_features": "sqrt",
+   "max_depth": 12.0,
+   "val_AUC": 0.7137
+  },
+  {
+   "min_samples_leaf": 20,
+   "max_features": "sqrt",
+   "max_depth": 16.0,
+   "val_AUC": 0.7133
+  },
+  {
+   "min_samples_leaf": 50,
+   "max_features": "sqrt",
+   "max_depth": NaN,
+   "val_AUC": 0.7132
+  },
+  {
+   "min_samples_leaf": 20,
+   "max_features": 0.3,
+   "max_depth": NaN,
+   "val_AUC": 0.7118
+  },
+  {
+   "min_samples_leaf": 100,
+   "max_features": "sqrt",
+   "max_depth": 16.0,
+   "val_AUC": 0.7115
+  },
+  {
+   "min_samples_leaf": 200,
+   "max_features": 0.3,
+   "max_depth": NaN,
+   "val_AUC": 0.711
+  },
+  {
+   "min_samples_leaf": 200,
+   "max_features": "sqrt",
+   "max_depth": 16.0,
+   "val_AUC": 0.7105
+  }
+ ],
+ "reason_codes": {
+  "sub_grade_num": {
+   "applicant_value": 16.0,
+   "shap_contribution(log-odds)": 0.5099999904632568
+  },
+  "dti": {
+   "applicant_value": 36.2,
+   "shap_contribution(log-odds)": 0.4830000102519989
+  },
+  "purpose_small_business": {
+   "applicant_value": 1.0,
+   "shap_contribution(log-odds)": 0.453000009059906
+  },
+  "loan_to_income": {
+   "applicant_value": 0.064,
+   "shap_contribution(log-odds)": -0.2240000069141388
+  },
+  "term_months": {
+   "applicant_value": 36.0,
+   "shap_contribution(log-odds)": -0.12200000137090683
+  },
+  "open_acc_ratio": {
+   "applicant_value": 0.696,
+   "shap_contribution(log-odds)": 0.11500000208616257
+  },
+  "home_ownership_RENT": {
+   "applicant_value": 1.0,
+   "shap_contribution(log-odds)": 0.10499999672174454
+  },
+  "credit_hist_years": {
+   "applicant_value": 21.418,
+   "shap_contribution(log-odds)": 0.09700000286102295
+  }
+ },
+ "tests": [
+  {
+   "feature": "sub_grade_num",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.375,
+   "p_value": "<1e-300"
+  },
+  {
+   "feature": "int_rate",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.356,
+   "p_value": "<1e-300"
+  },
+  {
+   "feature": "loan_to_income",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.215,
+   "p_value": "3.7e-291"
+  },
+  {
+   "feature": "payment_to_income",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.191,
+   "p_value": "7.7e-242"
+  },
+  {
+   "feature": "dti",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.186,
+   "p_value": "5.5e-234"
+  },
+  {
+   "feature": "term_months",
+   "test": "chi-square",
+   "effect_size": 0.173,
+   "p_value": "<1e-300"
+  },
+  {
+   "feature": "log_annual_inc",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.125,
+   "p_value": "5.3e-116"
+  },
+  {
+   "feature": "revol_util",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.118,
+   "p_value": "9.0e-94"
+  },
+  {
+   "feature": "mort_acc",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.111,
+   "p_value": "2.1e-91"
+  },
+  {
+   "feature": "loan_amnt",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.091,
+   "p_value": "9.7e-46"
+  },
+  {
+   "feature": "open_acc_ratio",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.089,
+   "p_value": "1.3e-52"
+  },
+  {
+   "feature": "verification_status",
+   "test": "chi-square",
+   "effect_size": 0.086,
+   "p_value": "<1e-300"
+  },
+  {
+   "feature": "revol_bal_to_income",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.083,
+   "p_value": "4.1e-45"
+  },
+  {
+   "feature": "installment",
+   "test": "Mann-Whitney (univariate AUC)",
+   "effect_size": 0.072,
+   "p_value": "4.6e-30"
+  }
+ ],
+ "roi": {
+  "Approve everyone": {
+   "approved %": 100.0,
+   "principal lent ($M)": 1115.78,
+   "credit losses ($M)": 141.08,
+   "profit ($M)": 7.11,
+   "profit per $1 lent (cents)": 0.64
+  },
+  "Rule: sub-grade <= 12": {
+   "approved %": 62.51,
+   "principal lent ($M)": 649.52,
+   "credit losses ($M)": 50.94,
+   "profit ($M)": 14.98,
+   "profit per $1 lent (cents)": 2.31
+  },
+  "XGBoost, PD < 0.28": {
+   "approved %": 77.03,
+   "principal lent ($M)": 810.0,
+   "credit losses ($M)": 67.76,
+   "profit ($M)": 27.94,
+   "profit per $1 lent (cents)": 3.45
+  }
+ }
+}
