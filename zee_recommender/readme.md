@@ -1,118 +1,48 @@
-📺 Zee Recommender System
+# Zee Recommender System
 
-A machine learning–based recommendation engine built to suggest personalized content to users based on their viewing history, similarity patterns, and user–item interactions.
+Movie recommendations from 1,000,209 ratings given by 6,040 users to 3,706 movies, using collaborative filtering and matrix factorization.
 
-⭐ Project Overview
+**Notebook:** [Zee_recommender_system.ipynb](Zee_recommender_system.ipynb)
 
-The Zee Recommender System is designed to recommend movies, shows, or videos from the Zee content library using:
+## Results
 
-Content-Based Filtering
+Matrix factorization was tested on 100,021 ratings held out of training. The number of factors was chosen on a separate validation set.
 
-Collaborative Filtering
+| Model | RMSE | MAPE |
+|---|---|---|
+| Baseline (movie and user averages) | 0.9128 | 28.3% |
+| **Matrix factorization, 20 factors** | **0.8870** | **27.5%** |
 
-Hybrid Recommendation Strategy
+Lower is better. Ratings run from 1 to 5.
 
-This project demonstrates end-to-end data processing, feature engineering, model development, evaluation, and deployment-ready pipeline.
+## Approach
 
-🗂️ Features
+1. **Data preparation and EDA:** merges ratings, users and movies, then looks at age groups, professions, gender and release decades.
+2. **Pearson correlation (item-based):** finds movies rated similarly by the same users, with a minimum number of shared users.
+3. **Cosine similarity with nearest neighbours:** item-based (similar movies) and user-based (movies liked by similar users).
+4. **Matrix factorization (Truncated SVD):** learns movie embeddings, used to find similar movies and predict ratings.
 
-✔️ Data cleaning & preprocessing
-✔️ Feature engineering (TF-IDF, embeddings, similarity matrices)
-✔️ User–Item collaborative filtering (Cosine similarity / KNN)
-✔️ Content-based recommendations
-✔️ Hybrid recommender output
-✔️ Model explainability and evaluation metrics
+## Example
 
-📁 Project Structure
-📦 zee-recommender-system
-│
+Movies most similar to *Liar Liar (1997)*, item-based nearest neighbours:
 
-├── dataset
-|zee-movies.dat                 # Original dataset
-│zee-ratings.dat   
-│zee-users.dat
+| Movie | Similarity |
+|---|---|
+| Mrs. Doubtfire (1993) | 0.56 |
+| Ace Ventura: Pet Detective (1994) | 0.52 |
+| Dumb & Dumber (1994) | 0.51 |
 
-├── notebooks
-│zee_recommender_systems.ipynb   
-│
+## Limitations
 
-📊 Tech Stack
+- The held-out ratings were chosen at random, not by date, so this does not measure how well the model predicts future ratings.
+- New users and movies with no ratings are not handled.
+- Only rating accuracy is measured, not the quality of the ranked list.
 
-Languages: Python
-Libraries:
+## Files
 
-pandas, numpy
+- `Zee_recommender_system.ipynb`: full analysis
+- `zee-ratings.dat`, `zee-users.dat`, `zee-movies.dat`: the dataset
 
-scikit-learn
+## Tech stack
 
-nltk / spacy
-
-cosine similarity
-
-pickle / joblib
-
-🔧 How It Works
-1. Data Preprocessing
-
-Remove missing values
-
-Normalize genres, actors, descriptions
-
-Create TF-IDF vectors for content features
-
-2. Content-Based Filtering
-
-Uses cosine similarity of description, genre, cast, keywords.
-
-3. Collaborative Filtering
-
-User–item matrix
-Similarity-based nearest neighbors for recommendations.
-
-4. Hybrid Logic
-
-Weighted combination of content-based and collaborative results.
-
-🚀 Running the Project
-Clone the repo
-git clone https://github.com/sneha-4515/Data_science_projects/new/main/zee_recommender
-
-OR
-open the Jupyter notebooks inside /notebooks.
-
-🧪 Evaluation Metrics
-
-Precision@K
-
-Recall@K
-
-Hit Rate
-
-Coverage
-
-Cosine similarity score visualization
-
-📌 Sample Output
-
-Input: “Comedy, family-friendly, Rohit Shetty movies”
-Output:
-
-Golmaal Returns
-
-All the Best
-
-Golmaal 3
-
-Sunday
-
-🗒️ Future Improvements
-
-Add deep-learning recommendations (Neural Collaborative Filtering)
-
-Integrate user behaviour (watch time, likes)
-
-Deploy using AWS / HuggingFace Spaces
-
-🤝 Contributing
-
-Pull requests are welcome!
+Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib
