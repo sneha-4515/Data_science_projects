@@ -100,4 +100,4 @@ Python · pandas · NumPy · scikit-learn · XGBoost · LightGBM · Optuna · SH
 
 ## 👩‍💻 Author
 
-**Sneha Goyal** · [LinkedIn](https://linkedin.com/in/snehagoyaljain/) · [GitHub](https://github.com/sneha-4515) · [Portfolio](https://datascienceportfol.io/analyticalsneha)
+**Sneha** · [LinkedIn](https://linkedin.com/in/snehagoyaljain/) · [GitHub](https://github.com/sneha-4515) · [Portfolio](https://datascienceportfol.io/analyticalsneha)
